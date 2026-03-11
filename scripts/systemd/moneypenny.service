@@ -1,0 +1,23 @@
+[Unit]
+Description=Moneypenny FastAPI Backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/htpc/Progetti/Moneypenny
+Environment=PYTHONUNBUFFERED=1
+Environment=HOST=0.0.0.0
+Environment=PORT=7999
+Environment=LOG_LEVEL=info
+EnvironmentFile=-/home/htpc/Progetti/Moneypenny/.env
+ExecStart=/home/htpc/Progetti/Moneypenny/.venv/bin/python -m uvicorn app.main:app --host ${HOST} --port ${PORT} --log-level info
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGINT
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

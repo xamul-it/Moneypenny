@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+
+caldav
+requests
+
+python-dotenv
+python-dateutil
+
+rapidfuzz
+loguru

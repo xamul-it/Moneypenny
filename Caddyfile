@@ -1,0 +1,34 @@
+# Caddyfile per Moneypenny Backend
+# Installa: https://caddyserver.com/docs/install
+
+ilz.duckdns.org {
+    # Proxy tutto a Nextcloud su Apache
+    reverse_proxy /remote.php* 0.0.0.0:80
+    reverse_proxy /.well-known* 0.0.0.0:80
+    
+    # Proxy Moneypenny API
+    @api {
+        path /api/v1/*
+    }
+    reverse_proxy @api localhost:8000 {
+        header_uri X-Forwarded-Proto https
+        header_uri X-Forwarded-Host ilz.duckdns.org
+    }
+
+    # Proxy OpenAPI schema per CustomGPT
+    @openapi {
+        path /openapi.json
+    }
+    reverse_proxy @openapi localhost:8000 {
+        header_uri X-Forwarded-Proto https
+    }
+
+    # Proxy /docs per API documentation
+    @docs {
+        path /docs*
+    }
+    reverse_proxy @docs localhost:8000
+
+    # Health check
+    reverse_proxy /health localhost:8000
+}
